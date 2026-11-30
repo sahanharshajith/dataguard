@@ -78,8 +78,8 @@ flowchart LR
 | 4. Infrastructure setup (Docker) | ✅ Done (PostgreSQL, FastAPI, Airflow, Next.js) |
 | 5. Data engineering (RAW/STAGING/ANALYTICS) | ✅ Done ([docs/pipelines.md](docs/pipelines.md)) |
 | 6. Data quality engine | ✅ Done (Great Expectations, DuckDB client, scoring) |
-| 7. Observability (freshness, schema, volume, Airflow) | 🚧 In progress |
-| 8. Backend development | 🔜 Planned |
+| 7. Observability (freshness, schema, volume, Airflow) | ✅ Done (freshness, volume, schema tracker, Airflow sync) |
+| 8. Backend development | 🚧 In progress |
 | 9. Frontend development | 🔜 Planned |
 | 10. Integration and testing | 🔜 Planned |
 | 11. CI/CD and documentation | 🚧 CI done (11a); CD, final docs and demo come last (11b) |
