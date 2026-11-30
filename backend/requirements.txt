@@ -7,3 +7,4 @@ alembic>=1.13,<2.0
 duckdb>=1.1,<2.0
 great-expectations>=1.8.0
 pandas>=2.0.0
+httpx>=0.27,<1.0
