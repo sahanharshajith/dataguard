@@ -30,7 +30,7 @@ x-airflow-depends-on: &airflow-depends-on
 
 services:
   postgres:
-    image: postgres:16
+    image: postgres:19
     container_name: dataguard-postgres
     restart: unless-stopped
     environment:
