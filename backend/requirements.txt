@@ -5,3 +5,5 @@ psycopg[binary]>=3.2,<4.0
 pydantic-settings>=2.4,<3.0
 alembic>=1.13,<2.0
 duckdb>=1.1,<2.0
+great-expectations>=1.8.0
+pandas>=2.0.0
