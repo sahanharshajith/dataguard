@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     postgres_port: int = 5432
     warehouse_path: str = "/data/warehouse/ecommerce.duckdb"
 
+    airflow_api_url: str = "http://airflow-api-server:8080"
+    airflow_admin_user: str = "airflow"
+    airflow_admin_password: str = ""
+
     @property
     def database_url(self) -> URL:
         # URL.create escapes special characters in the password safely.
