@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     postgres_db: str = "dataguard"
     postgres_host: str = "localhost"
     postgres_port: int = 5432
+    warehouse_path: str = "/data/warehouse/ecommerce.duckdb"
 
     @property
     def database_url(self) -> URL:
