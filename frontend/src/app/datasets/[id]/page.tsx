@@ -44,7 +44,7 @@ import type {
   VolumeCheckOut,
 } from "@/lib/types";
 
-export default function DatasetDetailPage() {
+function DatasetDetailContent() {
   const params = useParams<{ id: string }>();
   const datasetId = Number(params.id);
 
@@ -475,5 +475,13 @@ export default function DatasetDetailPage() {
         </Tabs>
       )}
     </div>
+  );
+}
+
+export default function DatasetDetailPage() {
+  return (
+    <React.Suspense fallback={<Skeleton className="h-64 w-full" />}>
+      <DatasetDetailContent />
+    </React.Suspense>
   );
 }

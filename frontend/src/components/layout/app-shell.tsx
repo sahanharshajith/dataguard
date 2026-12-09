@@ -68,7 +68,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
 
 function BrandHeader() {
   return (
-    <div className="flex items-center gap-2.5 px-4 py-4">
+    <div className="flex h-16 items-center gap-2.5 px-4">
       <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
         <ShieldCheck className="h-5 w-5" />
       </div>
@@ -82,8 +82,20 @@ function BrandHeader() {
   );
 }
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+function CurrentPageTitle() {
   const pathname = usePathname();
+  const currentNav =
+    NAV_ITEMS.find((item) =>
+      item.href === "/" ? pathname === "/" : pathname.startsWith(item.href),
+    ) ?? NAV_ITEMS[0];
+  return (
+    <h1 className="text-base font-semibold tracking-tight">
+      {currentNav.label}
+    </h1>
+  );
+}
+
+export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [apiOnline, setApiOnline] = React.useState<boolean | null>(null);
 
@@ -98,19 +110,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return () => controller.abort();
   }, []);
 
-  const currentNav =
-    NAV_ITEMS.find((item) =>
-      item.href === "/" ? pathname === "/" : pathname.startsWith(item.href),
-    ) ?? NAV_ITEMS[0];
-
   return (
     <div className="flex min-h-screen w-full bg-muted/30">
-      {/* Desktop sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r bg-card text-card-foreground md:flex md:flex-col">
+      {/* Desktop sidebar (fixed height, stays pinned while page content scrolls) */}
+      <aside className="hidden w-64 shrink-0 border-r bg-card text-card-foreground md:sticky md:top-0 md:flex md:h-screen md:flex-col md:overflow-y-auto">
         <BrandHeader />
         <Separator />
         <div className="flex-1 py-2">
-          <NavLinks />
+          <React.Suspense fallback={null}>
+            <NavLinks />
+          </React.Suspense>
         </div>
         <Separator />
         <div className="p-4 text-xs text-muted-foreground">
@@ -120,7 +129,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-card/80 px-4 text-card-foreground backdrop-blur md:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-card/80 px-4 text-card-foreground backdrop-blur md:px-6">
           <div className="flex items-center gap-3">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger
@@ -138,12 +147,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </SheetHeader>
                 <BrandHeader />
                 <Separator />
-                <NavLinks onNavigate={() => setMobileOpen(false)} />
+                <React.Suspense fallback={null}>
+                  <NavLinks onNavigate={() => setMobileOpen(false)} />
+                </React.Suspense>
               </SheetContent>
             </Sheet>
-            <h1 className="text-base font-semibold tracking-tight">
-              {currentNav.label}
-            </h1>
+            <React.Suspense fallback={<span className="text-base font-semibold">DataGuard</span>}>
+              <CurrentPageTitle />
+            </React.Suspense>
           </div>
 
           <div className="flex items-center gap-3">
