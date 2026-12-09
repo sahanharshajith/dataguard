@@ -10,7 +10,7 @@ Legend: ✅ done · 🚧 in progress · 🔜 planned
 - ✅ **Phase 5 – Data engineering** (sample data, RAW/STAGING/ANALYTICS with DuckDB)
 - ✅ **Phase 6 – Data quality engine** (Great Expectations, scoring)
 - ✅ **Phase 7 – Observability** (freshness, schema change, volume, Airflow monitoring)
-- 🚧 **Phase 8 – Backend** (FastAPI modules, alert management)
+- ✅ **Phase 8 – Backend** (FastAPI modules, alert management)
 - 🔜 **Phase 9 – Frontend** (Next.js dashboard)
 - 🔜 **Phase 10 – Integration and testing**
 - 🔜 **Phase 11 – CI/CD and documentation**
