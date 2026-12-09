@@ -65,6 +65,9 @@ services:
       POSTGRES_PORT: "5432"
       CORS_ORIGINS: '["http://localhost:${FRONTEND_PORT:-3000}"]'
       WAREHOUSE_PATH: /data/warehouse/ecommerce.duckdb
+      AIRFLOW_API_URL: http://airflow-api-server:8080
+      AIRFLOW_ADMIN_USER: ${AIRFLOW_ADMIN_USER:-airflow}
+      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-}
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
     depends_on:
