@@ -80,7 +80,7 @@ flowchart LR
 | 6. Data quality engine | ✅ Done (Great Expectations, DuckDB client, scoring) |
 | 7. Observability (freshness, schema, volume, Airflow) | ✅ Done (freshness, volume, schema tracker, Airflow sync) |
 | 8. Backend development | ✅ Done (FastAPI routers, schemas, services, alert deduplication) |
-| 9. Frontend development | 🔜 Planned |
+| 9. Frontend development | 🚧 In progress |
 | 10. Integration and testing | 🔜 Planned |
 | 11. CI/CD and documentation | 🚧 CI done (11a); CD, final docs and demo come last (11b) |
 | 12. Advanced enhancements | 🔜 Planned |
