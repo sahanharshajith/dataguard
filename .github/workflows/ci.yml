@@ -71,6 +71,8 @@ jobs:
         run: docker compose exec -T backend alembic upgrade head
       - name: Check that the API can reach the database
         run: curl --fail --silent --show-error http://localhost:8000/health/db
+      - name: Check the dashboard overview API endpoint
+        run: curl --fail --silent --show-error http://localhost:8000/api/dashboard/overview
       - name: Show container logs if anything failed
         if: failure()
         run: docker compose logs --no-color
