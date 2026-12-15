@@ -67,6 +67,34 @@ def _build_gx_expectation(rule: QualityRule) -> Any:
             raise ValueError(f"Rule type {rule.rule_type!r} is not a GX expectation")
 
 
+def _to_json_safe(value: Any) -> Any:
+    """Convert pandas/numpy/Decimal values from GX into plain JSON-serializable types."""
+    if value is None:
+        return None
+    if isinstance(value, dict):
+        return {str(k): _to_json_safe(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple, set)):
+        return [_to_json_safe(v) for v in value]
+    try:
+        if pd.isna(value):
+            return None
+    except (TypeError, ValueError):
+        pass
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, str)):
+        return value
+    if isinstance(value, float):
+        return value
+    if isinstance(value, Decimal):
+        return str(value)
+    if hasattr(value, "item"):
+        return _to_json_safe(value.item())
+    if hasattr(value, "isoformat"):
+        return value.isoformat()
+    return str(value)
+
+
 def _run_gx_rule(rule: QualityRule, df: pd.DataFrame) -> RuleExecutionResult:
     """Validate a DataFrame against one Great Expectations expectation."""
     context = gx.get_context(mode="ephemeral")
@@ -97,8 +125,8 @@ def _run_gx_rule(rule: QualityRule, df: pd.DataFrame) -> RuleExecutionResult:
         failed_percent=_to_percent(failed, checked),
         details={
             "expectation": type(expectation).__name__,
-            "sample_unexpected": res.get("partial_unexpected_list", [])[:10],
-            "observed_value": res.get("observed_value"),
+            "sample_unexpected": _to_json_safe(res.get("partial_unexpected_list", [])[:10]),
+            "observed_value": _to_json_safe(res.get("observed_value")),
         },
     )
 

@@ -73,7 +73,7 @@ flowchart LR
 | Phase | Status |
 |-------|--------|
 | 1. Requirement analysis | ✅ Done ([docs/requirements.md](docs/requirements.md)) |
-| 2. Architecture and system design | 🔜 Planned |
+| 2. Architecture and system design | 🚧 In progress |
 | 3. Database design | ✅ Done (15 tables, Alembic migrations, 80 tests) ([design](docs/database-design.md)) |
 | 4. Infrastructure setup (Docker) | ✅ Done (PostgreSQL, FastAPI, Airflow, Next.js) |
 | 5. Data engineering (RAW/STAGING/ANALYTICS) | ✅ Done ([docs/pipelines.md](docs/pipelines.md)) |
@@ -81,7 +81,7 @@ flowchart LR
 | 7. Observability (freshness, schema, volume, Airflow) | ✅ Done (freshness, volume, schema tracker, Airflow sync) |
 | 8. Backend development | ✅ Done (FastAPI routers, schemas, services, alert deduplication) |
 | 9. Frontend development | ✅ Done (Next.js, shadcn/ui, Recharts, Light/Dark mode) |
-| 10. Integration and testing | 🔜 Planned |
+| 10. Integration and testing | ✅ Done (172 tests: unit, pipeline, PostgreSQL + DuckDB e2e) |
 | 11. CI/CD and documentation | 🚧 CI done (11a); CD, final docs and demo come last (11b) |
 | 12. Advanced enhancements | 🔜 Planned |
 
