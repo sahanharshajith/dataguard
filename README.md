@@ -1,12 +1,11 @@
 # DataGuard – Data Quality & Observability Platform
 
-![Status](https://img.shields.io/badge/status-work%20in%20progress-orange)
+![Status](https://img.shields.io/badge/status-MVP%20complete-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![CI](https://github.com/sahanharshajith/dataguard/actions/workflows/ci.yml/badge.svg)
 
-> **🚧 Work in progress.** DataGuard is an individual portfolio project that I am actively designing and building.
-> The requirements are complete; implementation is starting. See the [status table](#project-status) for what exists today.
+> **✅ MVP Complete.** DataGuard is a full-stack Data Quality & Observability portfolio project covering Phases 1–11 (DuckDB warehouse layers, Airflow 3 orchestration, Great Expectations quality engine, freshness/volume/schema observability, FastAPI backend, Next.js dashboard with Light/Dark mode, 172 tests, and GitHub Actions CI/CD).
 
 ## What is DataGuard?
 
@@ -82,7 +81,7 @@ flowchart LR
 | 8. Backend development | ✅ Done (FastAPI routers, schemas, services, alert deduplication) |
 | 9. Frontend development | ✅ Done (Next.js, shadcn/ui, Recharts, Light/Dark mode) |
 | 10. Integration and testing | ✅ Done (172 tests: unit, pipeline, PostgreSQL + DuckDB e2e) |
-| 11. CI/CD and documentation | 🚧 CI done (11a); CD, final docs and demo come last (11b) |
+| 11. CI/CD and documentation | ✅ Done (GitHub Actions CI + GHCR CD, architecture & demo docs) |
 | 12. Advanced enhancements | 🔜 Planned |
 
 See [docs/ROADMAP.md](docs/ROADMAP.md) for details.
@@ -91,24 +90,42 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for details.
 
 ```
 dataguard/
-├── backend/          # FastAPI application (planned)
-├── frontend/         # Next.js dashboard (planned)
-├── airflow/dags/     # Airflow DAGs (planned)
-├── data/sample/      # E-commerce demo data with seeded issues (planned)
-├── docker/           # Dockerfiles and compose helpers (planned)
-├── tests/            # pytest suites (planned)
+├── backend/          # FastAPI API, Great Expectations runner, observability & alert services
+├── frontend/         # Next.js 16 dashboard (shadcn/ui, Recharts, Light/Dark mode)
+├── pipelines/        # E-commerce data generator and DuckDB RAW/STAGING/ANALYTICS SQL + ETL
+├── airflow/dags/     # Airflow 3 DAGs (generate -> ingest -> transform)
+├── docker/           # Custom Airflow Dockerfile & PostgreSQL init scripts
+├── tests/            # 172 pytest tests (backend unit, pipeline acceptance, PostgreSQL + DuckDB e2e)
 ├── docs/
+│   ├── architecture.md
+│   ├── database-design.md
+│   ├── development.md
+│   ├── pipelines.md
 │   ├── requirements.md
 │   ├── ROADMAP.md
-│   ├── adr/          # Architecture Decision Records
-│   └── diagrams/     # Architecture diagrams (planned)
+│   └── adr/          # Architecture Decision Records
+├── .github/workflows/ # CI (tests, Docker smoke, frontend build) & CD (GHCR image publish)
+├── docker-compose.yml
 ├── .env.example
 └── README.md
 ```
 
-## Demo plan
+## End-to-end demo walkthrough
 
-The demo uses an e-commerce dataset (customers, orders, order_items, products, payments) with intentional problems: duplicate order IDs, missing customer IDs, invalid totals, wrong data types, unexpected columns, delayed ingestion, sudden row-count changes, and orphaned relationships. DataGuard should detect each one and show it in the dashboard.
+1. **Start the full stack:**
+   ```bash
+   cp .env.example .env      # edit passwords and JWT secret
+   docker compose up -d --build
+   docker compose exec backend alembic upgrade head
+   ```
+2. **Generate & load data in Airflow (`http://localhost:8081`):**
+   - Trigger `ecommerce_generate_batch` with `scenario = dirty` (automatically chains `ecommerce_ingestion` → `ecommerce_transform`).
+3. **Monitor in the DataGuard dashboard (`http://localhost:3000`):**
+   - Open **Pipelines** → click **Sync Airflow** to pull DAG runs and task metrics.
+   - Open **Datasets** → register `raw.orders`, `staging.orders`, and `analytics.fct_orders`.
+   - Open **Configuration** → add quality rules (e.g., `not_null` on `customer_id`, `numeric_range` on `order_total`) and tune freshness/volume thresholds.
+   - Click **Run Checks** on **Datasets**, then inspect **Overview**, **Quality Issues**, and **Alerts** (acknowledge & resolve incidents, toggle Light/Dark mode).
+   - Re-run Airflow with `clean`, `schema_drift`, `volume_drop`, or `late` and click **Run Checks** again to watch alerts auto-resolve or detect drift/volume/freshness anomalies.
 
 ## Getting started
 

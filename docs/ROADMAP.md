@@ -13,5 +13,5 @@ Legend: ✅ done · 🚧 in progress · 🔜 planned
 - ✅ **Phase 8 – Backend** (FastAPI modules, alert management)
 - ✅ **Phase 9 – Frontend** (Next.js dashboard)
 - ✅ **Phase 10 – Integration and testing**
-- 🔜 **Phase 11 – CI/CD and documentation**
+- ✅ **Phase 11 – CI/CD and documentation**
 - 🔜 **Phase 12 – Advanced** (OpenLineage, Marquez, Prometheus, Grafana, advanced anomaly detection)
