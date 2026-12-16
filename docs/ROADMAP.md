@@ -4,7 +4,7 @@ Legend: ✅ done · 🚧 in progress · 🔜 planned
 
 - ✅ **Phase 1 – Requirement analysis**
 - ✅ **Repository setup** (README, structure, ADR template, licence)
-- 🚧 **Phase 2 – Architecture and system design**
+- ✅ **Phase 2 – Architecture and system design** ([docs/architecture/README.md](architecture/README.md))
 - ✅ **Phase 3 – Database design** (ERD, SQLAlchemy models, Alembic migrations)
 - ✅ **Phase 4 – Infrastructure** (Docker Compose: PostgreSQL, Airflow, backend, frontend)
 - ✅ **Phase 5 – Data engineering** (sample data, RAW/STAGING/ANALYTICS with DuckDB)
