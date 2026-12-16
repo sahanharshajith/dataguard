@@ -72,7 +72,7 @@ flowchart LR
 | Phase | Status |
 |-------|--------|
 | 1. Requirement analysis | ✅ Done ([docs/requirements.md](docs/requirements.md)) |
-| 2. Architecture and system design | 🚧 In progress |
+| 2. Architecture and system design | ✅ Done (20 Mermaid diagrams, C4, DFDs, ADRs) ([architecture](docs/architecture/README.md)) |
 | 3. Database design | ✅ Done (15 tables, Alembic migrations, 80 tests) ([design](docs/database-design.md)) |
 | 4. Infrastructure setup (Docker) | ✅ Done (PostgreSQL, FastAPI, Airflow, Next.js) |
 | 5. Data engineering (RAW/STAGING/ANALYTICS) | ✅ Done ([docs/pipelines.md](docs/pipelines.md)) |
@@ -97,13 +97,13 @@ dataguard/
 ├── docker/           # Custom Airflow Dockerfile & PostgreSQL init scripts
 ├── tests/            # 172 pytest tests (backend unit, pipeline acceptance, PostgreSQL + DuckDB e2e)
 ├── docs/
-│   ├── architecture.md
+│   ├── architecture/ # As-built C4, DFD, workflow, DB, app, and deployment docs
+│   ├── adr/          # Architecture Decision Records (0001-0013)
 │   ├── database-design.md
 │   ├── development.md
 │   ├── pipelines.md
 │   ├── requirements.md
-│   ├── ROADMAP.md
-│   └── adr/          # Architecture Decision Records
+│   └── ROADMAP.md
 ├── .github/workflows/ # CI (tests, Docker smoke, frontend build) & CD (GHCR image publish)
 ├── docker-compose.yml
 ├── .env.example
